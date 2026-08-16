@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cezoo Compact Tabs</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+}
+
+body{
+    background:#fff;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================
+   MAIN SECTION
+========================= */
+
+.cezooTabs{
+    position:relative;
+
+    width:100%;
+    height:82px;
+
+    display:flex;
+    align-items:flex-end;
+
+    background:#fff;
+
+    overflow:hidden;
+}
+
+
+/* BOTTOM LINE */
+
+.cezooTabs::after{
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:1px;
+
+    background:#ddd;
+
+    z-index:2;
+}
+
+
+/* =========================
+   EACH TAB
+========================= */
+
+.navTab{
+    position:relative;
+
+    flex:1 1 25%;
+    width:25%;
+
+    height:75px;
+
+    cursor:pointer;
+
+    margin-right:-1px;
+
+    z-index:3;
+
+    -webkit-tap-highlight-color:transparent;
+}
+
+
+/* =========================
+   FIRST TAB
+========================= */
+
+.navTab:first-child{
+    margin-left:-8px;
+
+    width:calc(25% + 8px);
+
+    flex-basis:calc(25% + 8px);
+}
+
+.navTab:first-child .tabInner{
+    padding-left:8px;
+}
+
+
+/* =========================
+   SVG
+========================= */
+
+.tabSvg{
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    overflow:visible;
+
+    pointer-events:none;
+}
+
+
+.tabPath{
+    fill:#f8f8f8;
+
+    stroke:#d5d5d5;
+
+    stroke-width:1;
+
+    vector-effect:non-scaling-stroke;
+
+    transition:
+        fill .18s ease,
+        stroke .18s ease;
+}
+
+
+/* =========================
+   ACTIVE
+========================= */
+
+.navTab.active{
+    z-index:10;
+}
+
+
+.navTab.active .tabPath{
+    fill:#fff;
+
+    stroke:#bdbdbd;
+
+    stroke-width:1.15;
+}
+
+
+/* REMOVE LINE UNDER ACTIVE */
+
+.navTab.active::after{
+    content:"";
+
+    position:absolute;
+
+    left:1px;
+    right:1px;
+
+    bottom:-2px;
+
+    height:4px;
+
+    background:#fff;
+
+    z-index:20;
+}
+
+
+.navTab:first-child.active::after{
+    left:8px;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.tabInner{
+    position:absolute;
+
+    inset:0;
+
+    z-index:5;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    padding-bottom:8px;
+
+    pointer-events:none;
+}
+
+
+/* =========================
+   ICON
+========================= */
+
+.iconWrap{
+    position:relative;
+
+    width:36px;
+    height:30px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    margin-bottom:4px;
+}
+
+
+.iconWrap > i{
+    font-size:22px;
+
+    filter:
+        drop-shadow(
+            0 2px 2px rgba(0,0,0,.08)
+        );
+}
+
+
+/* =========================
+   ICON COLORS
+========================= */
+
+.cezoo .iconWrap > i{
+    color:#27a85c;
+}
+
+
+.foods .iconWrap > i{
+    color:#f39b36;
+}
+
+
+.special .iconWrap > i{
+    color:#da5a9b;
+}
+
+
+.cafe .iconWrap > i{
+    color:#38a9d6;
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+.tabTitle{
+    color:#74706e;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    line-height:1;
+
+    letter-spacing:-.1px;
+
+    white-space:nowrap;
+}
+
+
+.navTab.active .tabTitle{
+    color:#3f3c3a;
+
+    font-weight:700;
+}
+
+
+/* =========================
+   15 MINS BADGE
+========================= */
+
+.minutes{
+    position:absolute;
+
+    left:50%;
+    bottom:-2px;
+
+    transform:translateX(-50%);
+
+    min-width:42px;
+
+    padding:2px 5px;
+
+    background:#1256e8;
+
+    color:#fff;
+
+    border-radius:4px;
+
+    font-size:7px;
+
+    font-weight:800;
+
+    line-height:1;
+
+    text-align:center;
+
+    white-space:nowrap;
+
+    box-shadow:
+        0 1px 2px rgba(0,0,0,.07);
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width:380px){
+
+    .cezooTabs{
+        height:76px;
+    }
+
+
+    .navTab{
+        height:69px;
+    }
+
+
+    .tabInner{
+        padding-bottom:7px;
+    }
+
+
+    .iconWrap{
+        width:32px;
+        height:27px;
+
+        margin-bottom:3px;
+    }
+
+
+    .iconWrap > i{
+        font-size:20px;
+    }
+
+
+    .tabTitle{
+        font-size:10px;
+    }
+
+
+    .minutes{
+        min-width:39px;
+
+        padding:2px 4px;
+
+        font-size:6.5px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="cezooTabs">
+
+
+    <!-- =========================
+         1. CEZOO
+    ========================== -->
+
+    <div
+        class="navTab cezoo active"
+        data-tab="cezoo"
+    >
+
+        <svg
+            class="tabSvg"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+        >
+
+            <path
+                class="tabPath"
+                d="
+                M -4 100
+
+                L 5 35
+
+                C 6 24,
+                  8 16,
+                  13 11
+
+                C 18 5,
+                  25 3,
+                  33 3
+
+                L 75 3
+
+                C 83 3,
+                  89 5,
+                  93 10
+
+                C 96 14,
+                  97 20,
+                  98 29
+
+                L 105 100
+
+                Z
+                "
+            />
+
+        </svg>
+
+
+        <div class="tabInner">
+
+            <div class="iconWrap">
+
+                <i class="fa-solid fa-basket-shopping"></i>
+
+                <span class="minutes">
+                    15 mins
+                </span>
+
+            </div>
+
+
+            <div class="tabTitle">
+                Cezoo
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         2. FOODS
+    ========================== -->
+
+    <div
+        class="navTab foods"
+        data-tab="foods"
+    >
+
+        <svg
+            class="tabSvg"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+        >
+
+            <path
+                class="tabPath"
+                d="
+                M 0 100
+
+                L 6 31
+
+                C 7 20,
+                  9 13,
+                  14 8
+
+                C 19 4,
+                  25 3,
+                  32 3
+
+                L 75 3
+
+                C 83 3,
+                  89 5,
+                  93 10
+
+                C 96 15,
+                  97 22,
+                  98 31
+
+                L 100 100
+
+                Z
+                "
+            />
+
+        </svg>
+
+
+        <div class="tabInner">
+
+            <div class="iconWrap">
+
+                <i class="fa-solid fa-burger"></i>
+
+            </div>
+
+
+            <div class="tabTitle">
+                Foods
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         3. SPECIAL
+    ========================== -->
+
+    <div
+        class="navTab special"
+        data-tab="special"
+    >
+
+        <svg
+            class="tabSvg"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+        >
+
+            <path
+                class="tabPath"
+                d="
+                M 0 100
+
+                L 6 31
+
+                C 7 20,
+                  9 13,
+                  14 8
+
+                C 19 4,
+                  25 3,
+                  32 3
+
+                L 75 3
+
+                C 83 3,
+                  89 5,
+                  93 10
+
+                C 96 15,
+                  97 22,
+                  98 31
+
+                L 100 100
+
+                Z
+                "
+            />
+
+        </svg>
+
+
+        <div class="tabInner">
+
+            <div class="iconWrap">
+
+                <i class="fa-solid fa-gift"></i>
+
+            </div>
+
+
+            <div class="tabTitle">
+                Special
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         4. CAFE
+    ========================== -->
+
+    <div
+        class="navTab cafe"
+        data-tab="cafe"
+    >
+
+        <svg
+            class="tabSvg"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+        >
+
+            <path
+                class="tabPath"
+                d="
+                M 0 100
+
+                L 6 31
+
+                C 7 20,
+                  9 13,
+                  14 8
+
+                C 19 4,
+                  25 3,
+                  32 3
+
+                L 75 3
+
+                C 83 3,
+                  89 5,
+                  93 10
+
+                C 96 15,
+                  97 22,
+                  98 31
+
+                L 100 100
+
+                Z
+                "
+            />
+
+        </svg>
+
+
+        <div class="tabInner">
+
+            <div class="iconWrap">
+
+                <i class="fa-solid fa-glass-water"></i>
+
+                <span class="minutes">
+                    15 mins
+                </span>
+
+            </div>
+
+
+            <div class="tabTitle">
+                Cafe
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+const tabs =
+    document.querySelectorAll(".navTab");
+
+
+tabs.forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        tabs.forEach(item => {
+
+            item.classList.remove("active");
+
+        });
+
+
+        tab.classList.add("active");
+
+
+        console.log(
+            "Selected:",
+            tab.dataset.tab
+        );
+
+    });
+
+});
+
+</script>
+
+
+</body>
+</html>
